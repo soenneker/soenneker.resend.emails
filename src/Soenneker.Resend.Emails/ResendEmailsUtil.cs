@@ -41,7 +41,7 @@ public sealed class ResendEmailsUtil : IResendEmailsUtil
         ResendOpenApiClient client = await _clientUtil.Get(cancellationToken).NoSync();
 
         CreateBatchEmailsResponse? response = await client.Emails.Batch.PostAsync(emails, null, cancellationToken).NoSync();
-        var ids = new List<string>();
+        var ids = new List<string>(response?.Data?.Count ?? 0);
         if (response?.Data is { } data)
         {
             foreach (var email in data)
