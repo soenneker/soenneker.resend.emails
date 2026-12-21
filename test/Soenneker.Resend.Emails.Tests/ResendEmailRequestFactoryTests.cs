@@ -27,13 +27,14 @@ public sealed class ResendEmailRequestFactoryTests
     public async Task Supplied_optional_fields_are_preserved()
     {
         SendEmailRequest request = ResendEmailRequestFactory.Create("sender@example.com", ["recipient@example.com"],
-            "Subject", null, "Body", ["cc@example.com"], ["bcc@example.com"], null, [],
+            "Subject", null, "Body", ["cc@example.com"], ["bcc@example.com"], ["reply@example.com"], [],
             [new Tag { Name = "source", Value = "support" }], "2030-01-01T12:00:00Z");
         using JsonDocument json = await Serialize(request);
         if (json.RootElement.GetProperty("text").GetString() != "Body" ||
             json.RootElement.GetProperty("scheduled_at").GetString() != "2030-01-01T12:00:00Z" ||
             json.RootElement.GetProperty("tags")[0].GetProperty("value").GetString() != "support" ||
             json.RootElement.GetProperty("cc")[0].GetString() != "cc@example.com" ||
+            json.RootElement.GetProperty("reply_to")[0].GetString() != "reply@example.com" ||
             json.RootElement.GetProperty("bcc")[0].GetString() != "bcc@example.com" ||
             json.RootElement.GetProperty("attachments").GetArrayLength() != 0 ||
             json.RootElement.TryGetProperty("html", out _))

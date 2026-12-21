@@ -19,6 +19,10 @@ internal static class ResendEmailRequestFactory
         if (tags != null) request.Tags = tags;
         if (scheduledAt != null) request.ScheduledAt = scheduledAt;
 
+        if (cc is { Count: > 0 } && bcc is { Count: > 0 } && replyTo is { Count: > 0 } &&
+            request.AdditionalData is Dictionary<string, object> fields)
+            fields.EnsureCapacity(4);
+
         request.AdditionalData["to"] = to;
         if (cc is { Count: > 0 }) request.AdditionalData["cc"] = cc;
         if (bcc is { Count: > 0 }) request.AdditionalData["bcc"] = bcc;
